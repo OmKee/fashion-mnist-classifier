@@ -3,8 +3,7 @@ import os
 import matplotlib.pyplot as plt
 from model import build_model
 
-data = tf.keras.datasets.fashion_mnist.load_data()
-(x_train, y_train), (x_test, y_test) = data
+(x_train, y_train), (x_test, y_test) = tf.keras.datasets.fashion_mnist.load_data()
 
 x_train = x_train / 255.0
 x_test = x_test / 255.0
@@ -22,7 +21,10 @@ history = model.fit(
     validation_data=(x_test, y_test)
 )
 
-model.save(os.path.join("../saved_models", "fashion_model.h5"))
+save_path = "../saved_models"
+os.makedirs(save_path, exist_ok=True)
+
+model.save(os.path.join(save_path, "fashion_model.h5"))
 
 plt.plot(history.history['accuracy'], label='Train Accuracy')
 plt.plot(history.history['val_accuracy'], label='Validation Accuracy')
